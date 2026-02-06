@@ -1,0 +1,200 @@
+﻿[
+    {
+        "TestId":  "TC-1.1",
+        "TestName":  "API Gateway Reachable",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-2.1",
+        "TestName":  "Owner Login Success",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-2.2",
+        "TestName":  "Renter Login Success",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-2.3",
+        "TestName":  "Invalid Login Rejected",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-2.4",
+        "TestName":  "Non-existent User Rejected",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-3.1",
+        "TestName":  "User Registration Success",
+        "Status":  "FAIL",
+        "Details":  "The remote server returned an error: (400) Bad Request. | {\"timeStamp\":\"2026-02-02T12:40:42.4958888\",\"status\":400,\"message\":\"Phone number is required\"}"
+    },
+    {
+        "TestId":  "TC-3.2",
+        "TestName":  "Duplicate User Rejected",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-3.3",
+        "TestName":  "New User Login Success",
+        "Status":  "FAIL",
+        "Details":  "The remote server returned an error: (403) Forbidden. | "
+    },
+    {
+        "TestId":  "TC-4.1",
+        "TestName":  "Get Owner Items",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.2",
+        "TestName":  "Add New Item",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.3",
+        "TestName":  "Get Available Items",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.4",
+        "TestName":  "New Item in Available List",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.5",
+        "TestName":  "Get Item Details",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.6",
+        "TestName":  "Update Item",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-4.7",
+        "TestName":  "Get Items by Category",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.1",
+        "TestName":  "Create Booking",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.2",
+        "TestName":  "Booking Status REQUESTED",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.3",
+        "TestName":  "Get Renter Bookings",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.4",
+        "TestName":  "Get Owner Booking Requests",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.5",
+        "TestName":  "Approve Booking",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-5.6",
+        "TestName":  "Item Marked Unavailable",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-6.1",
+        "TestName":  "Make Payment",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-6.2",
+        "TestName":  "Booking Status CONFIRMED",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-7.1",
+        "TestName":  "Unauthorized Access Blocked",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-7.2",
+        "TestName":  "Invalid Token Rejected",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-7.3",
+        "TestName":  "Double Booking Prevented",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-7.4",
+        "TestName":  "Non-existent Item Returns 404",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-7.5",
+        "TestName":  "Non-existent Booking Returns 404",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-8.1",
+        "TestName":  "Create Reject Test Item",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-8.2",
+        "TestName":  "Create Booking for Reject",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-8.3",
+        "TestName":  "Reject Booking",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-9.1",
+        "TestName":  "Delete Item",
+        "Status":  "PASS",
+        "Details":  ""
+    },
+    {
+        "TestId":  "TC-9.2",
+        "TestName":  "Deleted Item Not Found",
+        "Status":  "PASS",
+        "Details":  ""
+    }
+]

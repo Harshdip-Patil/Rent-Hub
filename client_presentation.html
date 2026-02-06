@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentIt - Client Presentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --accent-color: #38bdf8;
+            --secondary-bg: #1e293b;
+            --highlight: #22d3ee;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            background: var(--accent-color);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .slide-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            opacity: 0;
+            transition: all 0.5s ease-in-out;
+            transform: translateY(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            pointer-events: none; /* Prevent clicking hidden slides */
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--accent-color), var(--highlight));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--highlight);
+            position: absolute;
+            left: 0;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: #64748b;
+        }
+
+        .diagram {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            color: #a5f3fc;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .strong {
+            font-weight: 800;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="slide-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <h1>RentIt</h1>
+            <p style="font-size: 1.5rem; color: #94a3b8;">The Modern Peer-to-Peer Rental Platform</p>
+            <div style="margin-top: 50px;">
+                <p>Presentation for Client</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <h2>Executive Summary</h2>
+            <ul>
+                <li><span class="strong">Problem:</span> Owning items you rarely use is expensive and inefficient.</li>
+                <li><span class="strong">Solution:</span> RentIt connects Owners with idle assets to Renters who need them temporarily.</li>
+                <li><span class="strong">Value:</span> Monetize assets (Owners) & Save costs (Renters).</li>
+                <li><span class="strong">Tech Advantage:</span> Built on a scalable, secure Microservices Architecture.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <h2>Technical Architecture</h2>
+            <p>RentIt is built using a modern Microservices approach for maximum scalability and reliability.</p>
+            <ul>
+                <li><span class="strong">User Service:</span> Identity & Authentication (Java/Spring).</li>
+                <li><span class="strong">Item Service:</span> Inventory management (Java/Spring).</li>
+                <li><span class="strong">Booking Service:</span> The brain of the operation (Java/Spring).</li>
+                <li><span class="strong">Payment Service:</span> Secure transactions (Java/Spring).</li>
+                <li><span class="strong">Logging Service:</span> System health monitoring (.NET).</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <h2>Key Features for Users</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3 style="color: #fff;">For Renters</h3>
+                    <ul>
+                        <li>Browse Catalog by Category</li>
+                        <li>Real-time Item Availability</li>
+                        <li>Secure Payment Processing</li>
+                        <li>Booking History & Tracking</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #fff;">For Owners</h3>
+                    <ul>
+                        <li>Easy Item Listing (with Images)</li>
+                        <li>Booking Request Management</li>
+                        <li>Approve/Reject Flows</li>
+                        <li>Earnings Potential</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <h2>Security First</h2>
+            <p>We prioritize user data and transaction security.</p>
+            <ul>
+                <li><span class="strong">JWT Authentication:</span> Secure, stateless "digital passports" for every user session.</li>
+                <li><span class="strong">Role-Based Access Control (RBAC):</span>
+                    <ul>
+                        <li style="font-size: 1rem;">Renters cannot access Owner dashboards.</li>
+                        <li style="font-size: 1rem;">System-level actions are protected.</li>
+                    </ul>
+                </li>
+                <li><span class="strong">Data Validation:</span> Strict input checks to prevent bad data entry.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <h2>Data Flow in Action</h2>
+            <p>Example: A Booking Lifecycle</p>
+            <div class="diagram">
+Renter              Booking Service           Item Service            Payment Service
+  |                        |                        |                        |
+  |--- Creates Booking --->|                        |                        |
+  |                        |--- Checks Availability ->|                        |
+  |                        |<-- Returns Status -----|                        |
+  |                        |                        |                        |
+  |<-- "Pending Approval" --|                        |                        |
+  |                        |                        |                        |
+Owner Approves ------------>|--- Marks as Booked ---->|                        |
+  |                        |                        |                        |
+Renter Pays ---------------------------------------------------------------> |
+  |                        |<--- Payment Confirmed --|                        |
+  |<-- "Booking Confirmed" -|                        |                        |
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <h2>Future Roadmap</h2>
+            <ul>
+                <li><span class="strong">Mobile Application:</span> Native experience for iOS and Android.</li>
+                <li><span class="strong">Rating System:</span> Trust scores for Renters and Owners.</li>
+                <li><span class="strong">Real-time Chat:</span> Direct communication between parties.</li>
+                <li><span class="strong">Advanced Search:</span> Geolocation-based filtering.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <h1>Thank You</h1>
+            <p style="font-size: 2rem;">Questions?</p>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="prevSlide()" disabled>Previous</button>
+        <button id="nextBtn" onclick="nextSlide()">Next</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].style.transform = n > currentSlide ? 'translateY(-20px)' : 'translateY(20px)';
+            
+            // Reset opacity after transition for clean state (optional optimization)
+            
+            currentSlide = n;
+            slides[currentSlide].classList.add('active');
+            slides[currentSlide].style.transform = 'translateY(0)';
+
+            // Update buttons
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            nextBtn.innerText = currentSlide === slides.length - 1 ? 'Finish' : 'Next';
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+    </script>
+</body>
+</html>

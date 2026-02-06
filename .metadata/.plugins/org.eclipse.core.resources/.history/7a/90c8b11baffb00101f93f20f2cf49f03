@@ -1,0 +1,54 @@
+package com.user.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.user.dto.UserRequestDto;
+import com.user.dto.UserResponseDto;
+import com.user.entity.User;
+import com.user.exception.UserNotFoundException;
+import com.user.repository.UserRepository;
+
+import jakarta.transaction.Transactional;
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+@Transactional
+public class userServiceImplementation implements userServiceInterface {
+
+	ModelMapper modelMapper;
+	public final UserRepository userRepo;
+	
+	@Override
+	public UserResponseDto registerUser(UserRequestDto userDto) {
+		User user = modelMapper.map(userDto, User.class);
+		User savedUser = userRepo.save(user);
+		return modelMapper.map(savedUser,UserResponseDto.class);	
+	}
+	
+	@Override
+	public UserResponseDto getUserById(Long id) {
+		User user = userRepo.findById(id)
+				.orElseThrow(()->new UserNotFoundException("User not found with id "+ id));
+		return modelMapper.map(user, UserResponseDto.class);
+	}
+	
+	
+
+	@Override
+	public List<UserRequestDto> display() {
+		List<User> userList = userRepo.findAll();
+		
+		return userList.stream()
+				.map(user -> modelMapper.map(user, UserRequestDto.class))
+				.collect(Collectors.toList());
+	}
+
+	
+	
+
+}

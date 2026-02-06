@@ -1,0 +1,5 @@
+package com.gateway.security;
+
+public class JwtAuthenticationFilter {
+
+}

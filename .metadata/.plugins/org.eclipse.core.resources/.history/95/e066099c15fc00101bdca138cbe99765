@@ -1,0 +1,21 @@
+package com.gateway.client;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
+import com.gateway.client.dto.ItemResponse;
+
+@FeignClient(
+		name = "item-sesrvice",
+		url = "http://localhost:8082"
+		)
+public interface ItemServiceClient {
+
+	@GetMapping("/items/{id}")
+	ItemResponse getItemById(@PathVariable Long id);
+	
+	@PutMapping("/items/{id}/book")
+	void markItemAsBooked(@PathVariable Long id);
+}

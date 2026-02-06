@@ -1,0 +1,6 @@
+package com.gateway.entity;
+
+public enum BookingStatus {
+
+	REQUESTED,APPROVED,REJECTED,CONFIRMED;
+}

@@ -1,0 +1,40 @@
+package com.booking.security;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.HttpServletRequest;
+
+import javax.crypto.SecretKey;
+
+public class RoleValidator {
+
+    private static final String SECRET =
+            "myjwtsecretkeymyjwtsecretkeymyjwtsecretkey123";
+
+    private static final SecretKey key =
+            Keys.hmacShaKeyFor(SECRET.getBytes());
+
+    public static void requireRole(HttpServletRequest request, String requiredRole) {
+
+        String authHeader = request.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            throw new RuntimeException("Missing Authorization header");
+        }
+
+        String token = authHeader.substring(7);
+
+        Claims claims = Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
+
+        String role = claims.get("role", String.class);
+
+        if (role == null || !role.equals(requiredRole)) {
+            throw new RuntimeException("Access denied for role: " + role);
+        }
+    }
+}

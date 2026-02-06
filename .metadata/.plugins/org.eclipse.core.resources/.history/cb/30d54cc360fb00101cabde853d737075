@@ -1,0 +1,5 @@
+package com.payment.client;
+
+public interface BookingClient {
+
+}

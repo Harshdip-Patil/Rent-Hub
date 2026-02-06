@@ -1,0 +1,133 @@
+package com.booking.service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.modelmapper.ModelMapper;
+import org.springframework.stereotype.Service;
+
+import com.booking.client.ItemServiceClient;
+import com.booking.client.dto.ItemResponse;
+import com.booking.dto.BookingRequestDto;
+import com.booking.dto.BookingResponseDto;
+import com.booking.entity.Booking;
+import com.booking.entity.BookingStatus;
+import com.booking.exception.BookingNotFoundException;
+import com.booking.exception.InvalidBookingStateException;
+import com.booking.exception.ItemNotAvailableException;
+import com.booking.logging.CentralLogger;
+import com.booking.repository.BookingRepository;
+
+import jakarta.transaction.Transactional;
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+@Transactional
+public class BookingServiceImplementation implements BookingServiceInterface {
+
+	private final ModelMapper modelMapper;
+	public final BookingRepository bookingRepo;
+	private final ItemServiceClient itemClient;
+	private final CentralLogger centralLogger;
+	
+	@Override
+	public BookingResponseDto createBooking(BookingRequestDto bookingDto) {
+		
+		ItemResponse item = itemClient.getItemById(bookingDto.getItemId());
+		
+		if(item==null || !item.isAvailable()) {
+			throw new ItemNotAvailableException("Item is not available for booking");
+		}
+
+		Booking booking = modelMapper.map(bookingDto, Booking.class);
+		booking.setPricePerDay(item.getPricePerDay());
+		booking.setStatus(BookingStatus.REQUESTED);
+		Booking saveBooking = bookingRepo.save(booking);
+		return modelMapper.map(saveBooking, BookingResponseDto.class);
+		
+	}
+	
+	@Override
+	public BookingResponseDto approveBooking(Long bookingId) {
+		Booking booking = bookingRepo.findById(bookingId)
+				.orElseThrow(() -> new BookingNotFoundException("Booking not found.."));
+		booking.setStatus(BookingStatus.APPROVED);
+		itemClient.markItemAsBooked(booking.getItemId());
+		centralLogger.log("Booking-Approved | Booking Id = "+bookingId);
+		return modelMapper.map(bookingRepo.save(booking), BookingResponseDto.class);
+	}
+	
+	@Override
+	public BookingResponseDto rejectBooking(Long bookingId) {
+		Booking booking = bookingRepo.findById(bookingId)
+				.orElseThrow(() -> new BookingNotFoundException("Booking not found.."));
+		
+		if (booking.getStatus() == BookingStatus.CONFIRMED) {
+	        throw new InvalidBookingStateException(
+	                "Confirmed booking cannot be rejected"
+	        );
+	    }
+		
+		if (booking.getStatus() == BookingStatus.APPROVED) {
+	        itemClient.markItemAsAvailable(booking.getItemId());
+	    }
+		
+		booking.setStatus(BookingStatus.REJECTED);
+		bookingRepo.save(booking);
+		centralLogger.log(
+	            "BOOKING_REJECTED | bookingId=" + bookingId
+	    );
+		return modelMapper.map(booking, BookingResponseDto.class);
+	}
+	
+	@Override
+	public List<BookingResponseDto> getBookingsByOwner(Long ownerId) {
+		return bookingRepo.findByOwnerId(ownerId)
+				.stream()
+				.map(booking -> modelMapper.map(booking, BookingResponseDto.class))
+				.collect(Collectors.toList());
+	}
+	@Override
+	public List<BookingResponseDto> getBookingsByRenter(Long renterId) {
+		return bookingRepo.findByOwnerId(renterId)
+				.stream()
+				.map(booking -> modelMapper.map(booking, BookingResponseDto.class))
+				.collect(Collectors.toList());
+	}
+
+	@Override
+	public BookingResponseDto getBookingById(Long id) {
+		Booking booking = bookingRepo.findById(id)
+	            .orElseThrow(() ->
+	                new BookingNotFoundException("Booking not found with id " + id));
+
+		System.out.println(
+			    ">>> BOOKING pricePerDay FROM ENTITY = " + booking.getPricePerDay()
+			);
+		
+	    BookingResponseDto dto = modelMapper.map(booking, BookingResponseDto.class);
+	    
+	    return dto;
+	}
+
+	@Override
+	public BookingResponseDto confirmBooking(Long id) {
+		Booking booking = bookingRepo.findById(id)
+				.orElseThrow(() -> 
+				new BookingNotFoundException("Booking not found with id "+ id));
+		
+		if(booking.getStatus() != BookingStatus.APPROVED) {
+			throw new InvalidBookingStateException("only Approved bookings can be confirmed");
+		}
+		
+		booking.setStatus(BookingStatus.CONFIRMED);
+		bookingRepo.save(booking);
+		
+		centralLogger.log("BOOKING_CONFIRMED | booking id = "+ id);
+		
+		return modelMapper.map(booking, BookingResponseDto.class);
+	}
+	
+	
+}

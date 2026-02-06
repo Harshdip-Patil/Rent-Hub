@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Copy Project &apos;user_service&apos;" description="Copy Project &apos;user_service&apos;" destination="C:/Users/Admin/Desktop/RentIt" element="/user_service" flags="7" id="org.eclipse.ltk.core.refactoring.copyproject.resource" name="item_service" stamp="1769242054890"/>&#x0A;<refactoring comment="Copy Project &apos;user_service&apos;" description="Copy Project &apos;user_service&apos;" destination="C:/Users/Admin/Desktop/RentIt" element="/user_service" flags="7" id="org.eclipse.ltk.core.refactoring.copyproject.resource" name="booking_service" stamp="1769273027538"/>
+</session>

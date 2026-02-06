@@ -1,0 +1,8 @@
+1769273368564	Rename package 'com.rent'
+1769273403347	Delete elements
+1769273678893	Delete elements
+1769274174370	Rename type 'UserRepository'
+1769274343216	Rename type 'UserNotFoundException'
+1769274844964	Rename type 'userServiceInterface'
+1769274875686	Rename type 'userServiceImplementation'
+1769276850214	Rename type 'UserController'

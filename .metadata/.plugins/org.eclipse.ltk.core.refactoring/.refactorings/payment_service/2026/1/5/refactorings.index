@@ -1,0 +1,16 @@
+1769339833265	Rename package 'com.rent'
+1769340070655	Rename type 'Role'
+1769340132460	Rename type 'User'
+1769340279661	Rename type 'UserRequestDto'
+1769340411602	Rename type 'UserResponseDto'
+1769340511441	Rename type 'UserRepository'
+1769340567961	Rename type 'userServiceInterface'
+1769340695132	Rename type 'userServiceImplementation'
+1769340921206	Rename type 'UserNotFoundException'
+1769340989938	Copy compilation unit
+1769341034946	Copy compilation unit
+1769342351483	Copy compilation unit
+1769344047800	Rename type 'UserController'
+1769496432472	Rename package 'com.rent.logging'
+1769505346065	Delete element
+1769505848534	Rename type 'BookingServiceClient'

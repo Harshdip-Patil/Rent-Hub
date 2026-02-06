@@ -1,0 +1,11 @@
+package com.gateway.client.dto;
+
+import lombok.Data;
+
+@Data
+public class ItemResponse {
+	private Long id;
+	private boolean available;
+	private double pricePerDay;
+
+}
